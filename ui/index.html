@@ -1,0 +1,1005 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Buddy — Vibe-Based Movie &amp; Series Finder for India</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-gold': '#F5A623',
+        'soft-crimson': '#F65B69',
+        'success': '#34D399',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#291800',
+        'light-primary': '#835500',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F5A623',
+        'light-on-primary-container': '#291800',
+        'light-secondary': '#B2283B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDADA',
+        'light-on-secondary-container': '#640016',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#1A1B21',
+        'light-surface': '#F9F9FF',
+        'light-on-surface': '#1A1B21',
+        'light-surface-container-low': '#F3F3FA',
+        'light-surface-container': '#EDEDF5',
+        'light-surface-container-high': '#E8E7EF',
+        'light-on-surface-variant': '#524534',
+        'light-outline': '#857462',
+        'light-outline-variant': '#D7C3AE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#F5A623',
+        'dark-on-primary': '#1F1400',
+        'dark-primary-container': '#3B2806',
+        'dark-on-primary-container': '#FFDDB4',
+        'dark-secondary': '#F65B69',
+        'dark-on-secondary': '#2B0007',
+        'dark-secondary-container': '#3D1219',
+        'dark-on-secondary-container': '#FFDADA',
+        'dark-background': '#0B0D12',
+        'dark-on-background': '#F5F7FA',
+        'dark-surface': '#0B0D12',
+        'dark-on-surface': '#F5F7FA',
+        'dark-surface-container-lowest': '#07090D',
+        'dark-surface-container-low': '#10131A',
+        'dark-surface-container': '#151922',
+        'dark-surface-container-high': '#1D222E',
+        'dark-surface-container-highest': '#262C3B',
+        'dark-on-surface-variant': '#A8B0C0',
+        'dark-outline': '#3B4254',
+        'dark-outline-variant': '#252A38',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#40000B',
+        'dark-on-error-container': '#FFDADA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Red+Hat+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+  <div class="relative min-h-[1024px] flex flex-col overflow-x-hidden bg-dark-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Subtle atmospheric theatrical backdrop -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-gradient-to-b from-dark-primary-container/25 via-dark-secondary-container/10 to-transparent"></div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl pt-gutter-xl pb-section flex flex-col gap-gutter-xl">
+
+      <!-- 1. HERO & WELCOME SECTION -->
+      <section aria-labelledby="hero-title" class="flex flex-col items-center text-center gap-gutter-lg pt-gutter-md sm:pt-gutter-lg">
+        <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-body-md text-dark-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">movie_filter</span>
+          <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">India Streaming Discovery • 3,000 Curated Titles</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-sm max-w-3xl">
+          <h1 id="hero-title" class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance" data-design-text-token="display-lg">
+            Movie Buddy
+          </h1>
+          <p class="font-body text-body-md sm:text-body-lg text-dark-on-surface-variant text-pretty max-w-2xl" data-design-text-token="body-lg">
+            Vibe-based movie &amp; series finder for India — grounded in 3,000 curated titles with legal Indian streaming availability.
+          </p>
+        </div>
+
+        <!-- Prominent Rounded Search / Chat Input Box -->
+        <div class="w-full max-w-4xl">
+          <!-- COMPONENT: searchbar-standard -->
+          <form id="vibe-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm p-gutter-sm rounded-xl sm:rounded-full bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline focus-within:border-dark-primary transition-colors duration-state-change ease-state-change shadow-2xl">
+            <div class="flex items-center flex-1 min-w-0 pl-gutter-sm sm:pl-gutter-md gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0" aria-hidden="true">search</span>
+              <input id="vibe-search-input" type="search" aria-label="Describe a vibe, language, length, or platform" placeholder="Describe a vibe, language, length, or platform (e.g., Something light about friendship, Kannada or Hindi, under 2 hours, free to watch)..." class="w-full bg-transparent border-0 text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant py-gutter-sm focus:ring-0 focus:outline-none">
+            </div>
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md sm:py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label shadow-[0_0_24px_rgba(245,166,35,0.28)] hover:brightness-110 active:scale-95 transition-transform transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg">Find Picks</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- 2. 4 CLICKABLE EXAMPLE PROMPT CHIPS -->
+        <div class="w-full max-w-4xl flex flex-col items-center gap-gutter-sm">
+          <p class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Try a vibe prompt:</p>
+          <div id="prompt-chips" class="flex flex-wrap items-center justify-center gap-gutter-sm">
+            <!-- COMPONENT: chip-with-icon -->
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" data-prompt-key="friendship" class="prompt-chip inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container-high border border-dark-primary text-dark-on-surface hover:bg-dark-surface-container-highest transition-colors duration-state-change ease-state-change text-left">
+              <span class="material-symbols-outlined text-body-md text-dark-primary shrink-0" aria-hidden="true">auto_awesome</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Something light about friendship, Kannada or Hindi, under 2 hours, free to watch</span>
+            </button>
+
+            <!-- COMPONENT: chip-action -->
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" data-prompt-key="thriller" class="prompt-chip inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-primary hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change text-left">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Family thriller in Hindi or Malayalam without gore</span>
+            </button>
+
+            <!-- COMPONENT: chip-action -->
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" data-prompt-key="drishyam" class="prompt-chip inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-primary hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change text-left">
+              <span class="font-label text-label-md" data-design-text-token="label-md">More like Drishyam 2</span>
+            </button>
+
+            <!-- COMPONENT: chip-action -->
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" data-prompt-key="tamil" class="prompt-chip inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-primary hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change text-left">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Feel-good Tamil comedy on Netflix or JioHotstar</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. EXAMPLE QUESTION & ANSWER PREVIEW STATE -->
+      <section aria-label="Search results conversation" class="flex flex-col gap-gutter-lg">
+
+        <!-- Active User Query Bubble + AI Summary + Compact Secondary "No Match" Callout -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+            <!-- Active User Query Bubble -->
+            <div class="inline-flex items-start sm:items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg sm:rounded-full bg-dark-surface-container-high border border-dark-outline self-start">
+              <span class="material-symbols-outlined text-body-md text-dark-primary shrink-0 mt-0.5 sm:mt-0" aria-hidden="true">chat_bubble</span>
+              <p id="active-query-text" class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">
+                “Something light about friendship, Kannada or Hindi, under 2 hours, free to watch”
+              </p>
+            </div>
+
+            <!-- Compact Secondary "No Match" Callout Example Style -->
+            <aside aria-label="Filter relaxation example" class="flex flex-wrap items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg bg-dark-secondary-container/40 border border-dark-secondary/35">
+              <div class="inline-flex items-center gap-gutter-xs text-dark-on-secondary-container">
+                <span class="material-symbols-outlined text-body-md text-dark-secondary shrink-0" aria-hidden="true">tune</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">No-match fallback preview — try:</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <!-- COMPONENT: chip-input -->
+                <button type="button" data-relax-action="free" class="relax-pill inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary-container border border-dark-secondary/40 text-dark-on-secondary-container hover:border-dark-secondary transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Remove ‘free to watch’</span>
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>
+                </button>
+                <button type="button" data-relax-action="runtime" class="relax-pill inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary-container border border-dark-secondary/40 text-dark-on-secondary-container hover:border-dark-secondary transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Relax runtime &gt; 90 min</span>
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Concise AI Summary Line -->
+          <div class="flex items-center gap-gutter-sm border-b border-dark-outline-variant pb-gutter-md">
+            <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <p id="ai-summary-text" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">
+              Found 5 light-hearted matches under 2 hours available free in India.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4. MOVIE & SERIES RESULT CARDS (grid of up to 5 cards) -->
+        <div id="results-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Card 1: Sarkari Hi. Pra. Shaale, Kasaragodu -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col rounded-lg bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant overflow-hidden hover:border-dark-outline transition-colors duration-state-change ease-state-change">
+            <div class="relative aspect-[3/2] bg-dark-surface-container-lowest overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnK9_V43pyn2z9tN1s3qzYU3nAFLOWUMfCivpKsdVrQyQa3MMBdxipQE-7E9bEc89e_UzvwPqhMoSaT-ZmV2wx78dZb23InkrJi5urQXoK8o8vseFr37y4E44TgTsQLQ-i54cvx8EiGXHSpzRQ_LD-N4Nfog7-XOIC9WLEwdWCOPxj_L8MgSpkBGpkEW-ScjWx0Z3CMTVDI526F57EyTHE7YM-cfmpkJTgcIgHroGRIP6vwyJ6JV8gWeeOHzvxcw" alt="Poster art for Sarkari Hi. Pra. Shaale, Kasaragodu" class="w-full h-full object-cover">
+              <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-dark-surface-container via-transparent to-dark-surface/40"></div>
+              <span class="absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface/90 backdrop-blur-sm border border-dark-outline-variant font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Movie</span>
+              <span class="absolute top-3 right-3 px-gutter-sm py-gutter-xs rounded-full bg-dark-surface/90 backdrop-blur-sm border border-dark-primary/50 font-label text-label-md text-dark-primary tabular-nums" data-design-text-token="label-md">★ 8.7/10</span>
+            </div>
+
+            <div class="flex flex-col flex-1 gap-gutter-md p-gutter-lg">
+              <header class="flex flex-col gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">
+                  Sarkari Hi. Pra. Shaale, Kasaragodu
+                </h2>
+                <div class="flex flex-wrap items-center gap-gutter-xs text-body-sm text-dark-on-surface-variant tabular-nums">
+                  <span data-design-text-token="body-sm">2018</span>
+                  <span aria-hidden="true">•</span>
+                  <span data-design-text-token="body-sm">Kannada</span>
+                  <span aria-hidden="true">•</span>
+                  <span data-design-text-token="body-sm">118 min</span>
+                  <span class="px-gutter-sm py-0.5 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">U</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-dark-primary-container border border-dark-primary/30 font-label text-label-md text-dark-on-primary-container" data-design-text-token="label-md">Light</span>
+                </div>
+              </header>
+
+              <p class="font-body text-body-md italic text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                A spirited band of schoolchildren rally their coastal village to save their Kannada-medium school.
+              </p>
+
+              <!-- Why it matches callout strip -->
+              <div class="p-gutter-md rounded-md bg-dark-surface-container-high/80 border border-dark-outline-variant">
+                <p class="font-label text-label-md text-dark-primary mb-gutter-xs" data-design-text-token="label-md">Why it matches</p>
+                <p class="font-body text-body-sm text-dark-on-surface text-pretty" data-design-text-token="body-sm">
+                  Warm childhood camaraderie and gentle humor in Kannada, clocking just under two hours with zero heavy melodrama.
+                </p>
+              </div>
+
+              <!-- Where to watch in India -->
+              <div class="flex flex-col gap-gutter-xs mt-auto">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Where to watch in India</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Checked 2026-11-21</span>
+                </div>
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">JioHotstar • Free with ads</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="px-gutter-lg py-gutter-md border-t border-dark-outline-variant flex items-center justify-between">
+              <a href="https://www.themoviedb.org/movie/544348" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-dark-primary hover:underline" data-design-text-token="label-md">View on TMDB ↗</a>
+            </footer>
+          </article>
+
+          <!-- Card 2: Chillar Party -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col rounded-lg bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant overflow-hidden hover:border-dark-outline transition-colors duration-state-change ease-state-change">
+            <div class="relative aspect-[3/2] bg-dark-surface-container-lowest overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDGLCU3BRbaF9cVxHaMruL9tAbtWFUMZQJ6Gz6NaTKisbqGtxBeD2EY4ZuSPjyRPF5_YNa7PszaWZBLVgBHZ-jUKpAb0SrDAcXY042EE3ioDL4aCHzJwel--y-jyJKcPw5yA5AHPEVvktL22OfV8IgcQJjibonlnSqbC52_eH0kFddhxIxsNB5lpybgI048qDzUTrfeTqbuwRIskG1t4ZAc0ODoYaCoUvCKH8aGUxOTR7uVcLIvgsKYn9u7UM43XbS4" alt="Poster art for Chillar Party" class="w-full h-full object-cover">
+              <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-dark-surface-container via-transparent to-dark-surface/40"></div>
+              <span class="absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface/90 backdrop-blur-sm border border-dark-outline-variant font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Movie</span>
+              <span class="absolute top-3 right-3 px-gutter-sm py-gutter-xs rounded-full bg-dark-surface/90 backdrop-blur-sm border border-dark-primary/50 font-label text-label-md text-dark-primary tabular-nums" data-design-text-token="label-md">★ 7.4/10</span>
+            </div>
+
+            <div class="flex flex-col flex-1 gap-gutter-md p-gutter-lg">
+              <header class="flex flex-col gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">
+                  Chillar Party
+                </h2>
+                <div class="flex flex-wrap items-center gap-gutter-xs text-body-sm text-dark-on-surface-variant tabular-nums">
+                  <span data-design-text-token="body-sm">2011</span>
+                  <span aria-hidden="true">•</span>
+                  <span data-design-text-token="body-sm">Hindi</span>
+                  <span aria-hidden="true">•</span>
+                  <span data-design-text-token="body-sm">115 min</span>
+                  <span class="px-gutter-sm py-0.5 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">U</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-dark-primary-container border border-dark-primary/30 font-label text-label-md text-dark-on-primary-container" data-design-text-token="label-md">Light</span>
+                </div>
+              </header>
+
+              <p class="font-body text-body-md italic text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                A tight-knit Mumbai housing-society gang teams up to protect an orphan boy and his loyal dog.
+              </p>
+
+              <div class="p-gutter-md rounded-md bg-dark-surface-container-high/80 border border-dark-outline-variant">
+                <p class="font-label text-label-md text-dark-primary mb-gutter-xs" data-design-text-token="label-md">Why it matches</p>
+                <p class="font-body text-body-sm text-dark-on-surface text-pretty" data-design-text-token="body-sm">
+                  Breezy Hindi friendship comedy under two hours that radiates neighborhood warmth without any cynical edge.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs mt-auto">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Where to watch in India</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Checked 2026-11-21</span>
+                </div>
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">YouTube Movies • Free with ads</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="px-gutter-lg py-gutter-md border-t border-dark-outline-variant flex items-center justify-between">
+              <a href="https://www.themoviedb.org/movie/69836" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-dark-primary hover:underline" data-design-text-token="label-md">View on TMDB ↗</a>
+            </footer>
+          </article>
+
+          <!-- Card 3: Ondu Motteya Kathe -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col rounded-lg bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant overflow-hidden hover:border-dark-outline transition-colors duration-state-change ease-state-change">
+            <div class="relative aspect-[3/2] bg-dark-surface-container-lowest overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXdZtSEw640AQxSt5riLRwbQyYN2VOTtM48KQH1GYEWmxcR-ZYszpZjM_AfTLrMXgYjz8irViyDHL1uRGNFR2l9wek46KnjtMROXYbwlnDHhXYYgborkBZ-FLzwrs10UHbDc2yT9hv84pV_htsVpKZI7xRtke_tHJKzeha2AcP0d6SRE01LqJSIyojs4eej10MRvt0V4ELEFGoVvGGe0CPnlmBgLttCMzYllG_NzpC4Mz7NBNSRRUVRGGruOUmGQvB" alt="Poster art for Ondu Motteya Kathe" class="w-full h-full object-cover">
+              <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-dark-surface-container via-transparent to-dark-surface/40"></div>
+              <span class="absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface/90 backdrop-blur-sm border border-dark-outline-variant font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Movie</span>
+              <span class="absolute top-3 right-3 px-gutter-sm py-gutter-xs rounded-full bg-dark-surface/90 backdrop-blur-sm border border-dark-primary/50 font-label text-label-md text-dark-primary tabular-nums" data-design-text-token="label-md">★ 8.0/10</span>
+            </div>
+
+            <div class="flex flex-col flex-1 gap-gutter-md p-gutter-lg">
+              <header class="flex flex-col gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">
+                  Ondu Motteya Kathe
+                </h2>
+                <div class="flex flex-wrap items-center gap-gutter-xs text-body-sm text-dark-on-surface-variant tabular-nums">
+                  <span data-design-text-token="body-sm">2017</span>
+                  <span aria-hidden="true">•</span>
+                  <span data-design-text-token="body-sm">Kannada</span>
+                  <span aria-hidden="true">•</span>
+                  <span data-design-text-token="body-sm">116 min</span>
+                  <span class="px-gutter-sm py-0.5 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">U</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-dark-primary-container border border-dark-primary/30 font-label text-label-md text-dark-on-primary-container" data-design-text-token="label-md">Light</span>
+                </div>
+              </header>
+
+              <p class="font-body text-body-md italic text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                A shy Mangalore lecturer leans on his quirky friends to navigate life, confidence, and arranged-marriage jitters.
+              </p>
+
+              <div class="p-gutter-md rounded-md bg-dark-surface-container-high/80 border border-dark-outline-variant">
+                <p class="font-label text-label-md text-dark-primary mb-gutter-xs" data-design-text-token="label-md">Why it matches</p>
+                <p class="font-body text-body-sm text-dark-on-surface text-pretty" data-design-text-token="body-sm">
+                  Sweet, self-deprecating Kannada slice-of-life anchored by supportive mates and a crisp 116-minute runtime.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs mt-auto">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Where to watch in India</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Checked 2026-11-21</span>
+                </div>
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">ZEE5 • Free</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="px-gutter-lg py-gutter-md border-t border-dark-outline-variant flex items-center justify-between">
+              <a href="https://www.themoviedb.org/movie/466246" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-dark-primary hover:underline" data-design-text-token="label-md">View on TMDB ↗</a>
+            </footer>
+          </article>
+
+          <!-- Card 4: Gullak (Series) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col rounded-lg bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant overflow-hidden hover:border-dark-outline transition-colors duration-state-change ease-state-change">
+            <div class="relative aspect-[3/2] bg-dark-surface-container-lowest overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCA3Pl4SgJ66pPg9Mhie2b9Of8T_sBUPeUZ169fBkeIxssHEspB5eJagyrBp1J37vvOHPocyJFHgcn7AuahdbG-zyYjJ6_GWgMisZ-TuPG_EugGf8pjpljMM7w7v77DULCLwEwYyPUDslwvAh3xuy1pQ-QbILWUyVxtT6PywAiwmbgqLwxCllJThEBZOv7dSR3IADXSALgRfPnBa7EPxBOvgDdGuWx_Gm20kAd-u5clarBTIHVHybkyvKDmFK2yl29_lU8" alt="Poster art for Gullak" class="w-full h-full object-cover">
+              <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-dark-surface-container via-transparent to-dark-surface/40"></div>
+              <span class="absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface/90 backdrop-blur-sm border border-dark-outline-variant font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Series</span>
+              <span class="absolute top-3 right-3 px-gutter-sm py-gutter-xs rounded-full bg-dark-surface/90 backdrop-blur-sm border border-dark-primary/50 font-label text-label-md text-dark-primary tabular-nums" data-design-text-token="label-md">★ 8.6/10</span>
+            </div>
+
+            <div class="flex flex-col flex-1 gap-gutter-md p-gutter-lg">
+              <header class="flex flex-col gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">
+                  Gullak
+                </h2>
+                <div class="flex flex-wrap items-center gap-gutter-xs text-body-sm text-dark-on-surface-variant tabular-nums">
+                  <span data-design-text-token="body-sm">2019</span>
+                  <span aria-hidden="true">•</span>
+                  <span data-design-text-token="body-sm">Hindi</span>
+                  <span aria-hidden="true">•</span>
+                  <span data-design-text-token="body-sm">4 seasons</span>
+                  <span class="px-gutter-sm py-0.5 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">UA</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-dark-primary-container border border-dark-primary/30 font-label text-label-md text-dark-on-primary-container" data-design-text-token="label-md">Light</span>
+                </div>
+              </header>
+
+              <p class="font-body text-body-md italic text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                Bittersweet, laugh-out-loud anecdotes from the Mishra household and their neighborhood buddies.
+              </p>
+
+              <div class="p-gutter-md rounded-md bg-dark-surface-container-high/80 border border-dark-outline-variant">
+                <p class="font-label text-label-md text-dark-primary mb-gutter-xs" data-design-text-token="label-md">Why it matches</p>
+                <p class="font-body text-body-sm text-dark-on-surface text-pretty" data-design-text-token="body-sm">
+                  Bite-sized 25-minute Hindi episodes full of brotherly banter and small-town camaraderie, free to stream.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs mt-auto">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Where to watch in India</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Checked 2026-11-21</span>
+                </div>
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">SonyLIV • Free with ads</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="px-gutter-lg py-gutter-md border-t border-dark-outline-variant flex items-center justify-between">
+              <a href="https://www.themoviedb.org/tv/92900" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-dark-primary hover:underline" data-design-text-token="label-md">View on TMDB ↗</a>
+            </footer>
+          </article>
+
+          <!-- Card 5: Katha (Demonstrates clean dark placeholder fallback if poster_url is missing) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col rounded-lg bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant overflow-hidden hover:border-dark-outline transition-colors duration-state-change ease-state-change">
+            <div class="relative aspect-[3/2] bg-dark-surface-container-lowest overflow-hidden">
+              <!-- Clean dark placeholder fallback when poster_url is missing -->
+              <div class="w-full h-full bg-gradient-to-br from-dark-surface-container-high via-dark-surface-container to-dark-surface-container-lowest flex flex-col items-center justify-center gap-gutter-xs p-gutter-lg text-center">
+                <span class="material-symbols-outlined text-display-lg text-dark-on-surface-variant/60" aria-hidden="true">theaters</span>
+                <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Poster unavailable</span>
+              </div>
+              <span class="absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface/90 backdrop-blur-sm border border-dark-outline-variant font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Movie</span>
+              <span class="absolute top-3 right-3 px-gutter-sm py-gutter-xs rounded-full bg-dark-surface/90 backdrop-blur-sm border border-dark-primary/50 font-label text-label-md text-dark-primary tabular-nums" data-design-text-token="label-md">★ 7.8/10</span>
+            </div>
+
+            <div class="flex flex-col flex-1 gap-gutter-md p-gutter-lg">
+              <header class="flex flex-col gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">
+                  Katha
+                </h2>
+                <div class="flex flex-wrap items-center gap-gutter-xs text-body-sm text-dark-on-surface-variant tabular-nums">
+                  <span data-design-text-token="body-sm">1983</span>
+                  <span aria-hidden="true">•</span>
+                  <span data-design-text-token="body-sm">Hindi</span>
+                  <span aria-hidden="true">•</span>
+                  <span data-design-text-token="body-sm">119 min</span>
+                  <span class="px-gutter-sm py-0.5 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Unknown</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-dark-primary-container border border-dark-primary/30 font-label text-label-md text-dark-on-primary-container" data-design-text-token="label-md">Light</span>
+                </div>
+              </header>
+
+              <p class="font-body text-body-md italic text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                A gentle Mumbai chawl clerk welcomes his slick college friend, sparking a playful tortoise-and-hare rivalry.
+              </p>
+
+              <div class="p-gutter-md rounded-md bg-dark-surface-container-high/80 border border-dark-outline-variant">
+                <p class="font-label text-label-md text-dark-primary mb-gutter-xs" data-design-text-token="label-md">Why it matches</p>
+                <p class="font-body text-body-sm text-dark-on-surface text-pretty" data-design-text-token="body-sm">
+                  Sai Paranjpye’s timeless Hindi friendship satire keeps things effortless, witty, and just under two hours.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs mt-auto">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Where to watch in India</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Checked 2026-11-21</span>
+                </div>
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">MX Player • Free</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="px-gutter-lg py-gutter-md border-t border-dark-outline-variant flex items-center justify-between">
+              <a href="https://www.themoviedb.org/movie/104556" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-dark-primary hover:underline" data-design-text-token="label-md">View on TMDB ↗</a>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- 5. MANDATORY PAGE FOOTER -->
+    <footer class="relative z-10 border-t border-dark-outline-variant bg-dark-surface-container-lowest/90 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-center sm:text-left">
+        <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+          This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch.
+        </p>
+        <span class="font-label text-label-md text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">Movie Buddy • India</span>
+      </div>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="0b61dafd5c446a28===../../images/poster_coastal_school.jpg|||2501d805c621899e===../../images/poster_mumbai_courtyard.jpg|||54b97c94e7fa2ab7===../../images/poster_mangalore_street.jpg|||5c5d87d4073c3e0d===../../images/poster_north_india_veranda.jpg|||54b97c94e7fa2ab7===../../images/poster_mangalore_street.jpg|||2501d805c621899e===../../images/poster_mumbai_courtyard.jpg|||54b97c94e7fa2ab7===../../images/poster_mangalore_street.jpg|||5c5d87d4073c3e0d===../../images/poster_north_india_veranda.jpg|||0b61dafd5c446a28===../../images/poster_coastal_school.jpg|||5c5d87d4073c3e0d===../../images/poster_north_india_veranda.jpg">
+    (function () {
+      const PRESETS = {
+        friendship: {
+          query: 'Something light about friendship, Kannada or Hindi, under 2 hours, free to watch',
+          summary: 'Found 5 light-hearted matches under 2 hours available free in India.',
+          items: [
+            {
+              title: 'Sarkari Hi. Pra. Shaale, Kasaragodu',
+              type: 'Movie',
+              rating: '8.7',
+              year: '2018',
+              language: 'Kannada',
+              runtime: '118 min',
+              cert: 'U',
+              intensity: 'Light',
+              poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCnK9_V43pyn2z9tN1s3qzYU3nAFLOWUMfCivpKsdVrQyQa3MMBdxipQE-7E9bEc89e_UzvwPqhMoSaT-ZmV2wx78dZb23InkrJi5urQXoK8o8vseFr37y4E44TgTsQLQ-i54cvx8EiGXHSpzRQ_LD-N4Nfog7-XOIC9WLEwdWCOPxj_L8MgSpkBGpkEW-ScjWx0Z3CMTVDI526F57EyTHE7YM-cfmpkJTgcIgHroGRIP6vwyJ6JV8gWeeOHzvxcw',
+              hook: 'A spirited band of schoolchildren rally their coastal village to save their Kannada-medium school.',
+              why: 'Warm childhood camaraderie and gentle humor in Kannada, clocking just under two hours with zero heavy melodrama.',
+              platforms: ['JioHotstar • Free with ads'],
+              asOf: '2026-11-21',
+              tmdb: 'https://www.themoviedb.org/movie/544348'
+            },
+            {
+              title: 'Chillar Party',
+              type: 'Movie',
+              rating: '7.4',
+              year: '2011',
+              language: 'Hindi',
+              runtime: '115 min',
+              cert: 'U',
+              intensity: 'Light',
+              poster: 'https://lh3.googleusercontent.com/aida/ALJJyrDGLCU3BRbaF9cVxHaMruL9tAbtWFUMZQJ6Gz6NaTKisbqGtxBeD2EY4ZuSPjyRPF5_YNa7PszaWZBLVgBHZ-jUKpAb0SrDAcXY042EE3ioDL4aCHzJwel--y-jyJKcPw5yA5AHPEVvktL22OfV8IgcQJjibonlnSqbC52_eH0kFddhxIxsNB5lpybgI048qDzUTrfeTqbuwRIskG1t4ZAc0ODoYaCoUvCKH8aGUxOTR7uVcLIvgsKYn9u7UM43XbS4',
+              hook: 'A tight-knit Mumbai housing-society gang teams up to protect an orphan boy and his loyal dog.',
+              why: 'Breezy Hindi friendship comedy under two hours that radiates neighborhood warmth without any cynical edge.',
+              platforms: ['YouTube Movies • Free with ads'],
+              asOf: '2026-11-21',
+              tmdb: 'https://www.themoviedb.org/movie/69836'
+            },
+            {
+              title: 'Ondu Motteya Kathe',
+              type: 'Movie',
+              rating: '8.0',
+              year: '2017',
+              language: 'Kannada',
+              runtime: '116 min',
+              cert: 'U',
+              intensity: 'Light',
+              poster: 'https://lh3.googleusercontent.com/aida/ALJJyrDXdZtSEw640AQxSt5riLRwbQyYN2VOTtM48KQH1GYEWmxcR-ZYszpZjM_AfTLrMXgYjz8irViyDHL1uRGNFR2l9wek46KnjtMROXYbwlnDHhXYYgborkBZ-FLzwrs10UHbDc2yT9hv84pV_htsVpKZI7xRtke_tHJKzeha2AcP0d6SRE01LqJSIyojs4eej10MRvt0V4ELEFGoVvGGe0CPnlmBgLttCMzYllG_NzpC4Mz7NBNSRRUVRGGruOUmGQvB',
+              hook: 'A shy Mangalore lecturer leans on his quirky friends to navigate life, confidence, and arranged-marriage jitters.',
+              why: 'Sweet, self-deprecating Kannada slice-of-life anchored by supportive mates and a crisp 116-minute runtime.',
+              platforms: ['ZEE5 • Free'],
+              asOf: '2026-11-21',
+              tmdb: 'https://www.themoviedb.org/movie/466246'
+            },
+            {
+              title: 'Gullak',
+              type: 'Series',
+              rating: '8.6',
+              year: '2019',
+              language: 'Hindi',
+              runtime: '4 seasons',
+              cert: 'UA',
+              intensity: 'Light',
+              poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCA3Pl4SgJ66pPg9Mhie2b9Of8T_sBUPeUZ169fBkeIxssHEspB5eJagyrBp1J37vvOHPocyJFHgcn7AuahdbG-zyYjJ6_GWgMisZ-TuPG_EugGf8pjpljMM7w7v77DULCLwEwYyPUDslwvAh3xuy1pQ-QbILWUyVxtT6PywAiwmbgqLwxCllJThEBZOv7dSR3IADXSALgRfPnBa7EPxBOvgDdGuWx_Gm20kAd-u5clarBTIHVHybkyvKDmFK2yl29_lU8',
+              hook: 'Bittersweet, laugh-out-loud anecdotes from the Mishra household and their neighborhood buddies.',
+              why: 'Bite-sized 25-minute Hindi episodes full of brotherly banter and small-town camaraderie, free to stream.',
+              platforms: ['SonyLIV • Free with ads'],
+              asOf: '2026-11-21',
+              tmdb: 'https://www.themoviedb.org/tv/92900'
+            },
+            {
+              title: 'Katha',
+              type: 'Movie',
+              rating: '7.8',
+              year: '1983',
+              language: 'Hindi',
+              runtime: '119 min',
+              cert: 'Unknown',
+              intensity: 'Light',
+              poster: '',
+              hook: 'A gentle Mumbai chawl clerk welcomes his slick college friend, sparking a playful tortoise-and-hare rivalry.',
+              why: "Sai Paranjpye's timeless Hindi friendship satire keeps things effortless, witty, and just under two hours.",
+              platforms: ['MX Player • Free'],
+              asOf: '2026-11-21',
+              tmdb: 'https://www.themoviedb.org/movie/104556'
+            }
+          ]
+        },
+        thriller: {
+          query: 'Family thriller in Hindi or Malayalam without gore',
+          summary: 'Found 3 tense, gore-free family thrillers in Hindi and Malayalam.',
+          items: [
+            {
+              title: 'Drishyam',
+              type: 'Movie',
+              rating: '8.3',
+              year: '2013',
+              language: 'Malayalam',
+              runtime: '160 min',
+              cert: 'U',
+              intensity: 'Medium',
+              poster: 'https://lh3.googleusercontent.com/aida/ALJJyrDXdZtSEw640AQxSt5riLRwbQyYN2VOTtM48KQH1GYEWmxcR-ZYszpZjM_AfTLrMXgYjz8irViyDHL1uRGNFR2l9wek46KnjtMROXYbwlnDHhXYYgborkBZ-FLzwrs10UHbDc2yT9hv84pV_htsVpKZI7xRtke_tHJKzeha2AcP0d6SRE01LqJSIyojs4eej10MRvt0V4ELEFGoVvGGe0CPnlmBgLttCMzYllG_NzpC4Mz7NBNSRRUVRGGruOUmGQvB',
+              hook: 'A devoted cable-TV operator uses his love of cinema to shield his family from a relentless investigation.',
+              why: 'Pure cat-and-mouse suspense centered on family loyalty, relying on clever alibis rather than graphic violence.',
+              platforms: ['JioHotstar • Subscription', 'Prime Video • Rent'],
+              asOf: '2026-11-21',
+              tmdb: 'https://www.themoviedb.org/movie/244786'
+            },
+            {
+              title: 'Kahaani',
+              type: 'Movie',
+              rating: '8.1',
+              year: '2012',
+              language: 'Hindi',
+              runtime: '122 min',
+              cert: 'UA',
+              intensity: 'Medium',
+              poster: 'https://lh3.googleusercontent.com/aida/ALJJyrDGLCU3BRbaF9cVxHaMruL9tAbtWFUMZQJ6Gz6NaTKisbqGtxBeD2EY4ZuSPjyRPF5_YNa7PszaWZBLVgBHZ-jUKpAb0SrDAcXY042EE3ioDL4aCHzJwel--y-jyJKcPw5yA5AHPEVvktL22OfV8IgcQJjibonlnSqbC52_eH0kFddhxIxsNB5lpybgI048qDzUTrfeTqbuwRIskG1t4ZAc0ODoYaCoUvCKH8aGUxOTR7uVcLIvgsKYn9u7UM43XbS4',
+              hook: 'An expectant mother searches Durga Puja-era Kolkata for her missing husband amid a web of quiet secrets.',
+              why: 'Atmospheric Hindi mystery driven by emotional stakes and sharp twists without gory set pieces.',
+              platforms: ['Prime Video • Subscription', 'YouTube Movies • Buy'],
+              asOf: '2026-11-21',
+              tmdb: 'https://www.themoviedb.org/movie/95412'
+            },
+            {
+              title: 'Neram',
+              type: 'Movie',
+              rating: '7.5',
+              year: '2013',
+              language: 'Malayalam',
+              runtime: '117 min',
+              cert: 'U',
+              intensity: 'Light',
+              poster: '',
+              hook: 'One chaotic evening forces a laid-off engineer to outwit a loan shark while protecting his loved ones.',
+              why: 'Playful, fast-paced Malayalam thriller with family-friendly stakes and zero gore.',
+              platforms: ['Sun NXT • Subscription'],
+              asOf: '2026-11-21',
+              tmdb: 'https://www.themoviedb.org/movie/197184'
+            }
+          ]
+        },
+        drishyam: {
+          query: 'More like Drishyam 2',
+          summary: 'Found 3 cerebral, twist-driven crime thrillers with Drishyam 2 energy.',
+          items: [
+            {
+              title: 'Memories',
+              type: 'Movie',
+              rating: '7.9',
+              year: '2013',
+              language: 'Malayalam',
+              runtime: '132 min',
+              cert: 'UA',
+              intensity: 'Medium',
+              poster: 'https://lh3.googleusercontent.com/aida/ALJJyrDXdZtSEw640AQxSt5riLRwbQyYN2VOTtM48KQH1GYEWmxcR-ZYszpZjM_AfTLrMXgYjz8irViyDHL1uRGNFR2l9wek46KnjtMROXYbwlnDHhXYYgborkBZ-FLzwrs10UHbDc2yT9hv84pV_htsVpKZI7xRtke_tHJKzeha2AcP0d6SRE01LqJSIyojs4eej10MRvt0V4ELEFGoVvGGe0CPnlmBgLttCMzYllG_NzpC4Mz7NBNSRRUVRGGruOUmGQvB',
+              hook: 'A grieving former cop is pulled back into a methodical puzzle of staged crime scenes.',
+              why: 'Shares Jeethu Joseph’s signature layered clues and satisfying third-act reveals.',
+              platforms: ['JioHotstar • Subscription'],
+              asOf: '2026-11-21',
+              tmdb: 'https://www.themoviedb.org/movie/215862'
+            },
+            {
+              title: 'Andhadhun',
+              type: 'Movie',
+              rating: '8.2',
+              year: '2018',
+              language: 'Hindi',
+              runtime: '139 min',
+              cert: 'UA',
+              intensity: 'Medium',
+              poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCA3Pl4SgJ66pPg9Mhie2b9Of8T_sBUPeUZ169fBkeIxssHEspB5eJagyrBp1J37vvOHPocyJFHgcn7AuahdbG-zyYjJ6_GWgMisZ-TuPG_EugGf8pjpljMM7w7v77DULCLwEwYyPUDslwvAh3xuy1pQ-QbILWUyVxtT6PywAiwmbgqLwxCllJThEBZOv7dSR3IADXSALgRfPnBa7EPxBOvgDdGuWx_Gm20kAd-u5clarBTIHVHybkyvKDmFK2yl29_lU8',
+              hook: 'A pianist pretending to be blind stumbles into a murder cover-up that spirals out of control.',
+              why: 'Delivers the same clever cat-and-mouse tension where every character is hiding an angle.',
+              platforms: ['Netflix • Subscription', 'Prime Video • Rent'],
+              asOf: '2026-11-21',
+              tmdb: 'https://www.themoviedb.org/movie/534780'
+            },
+            {
+              title: 'Ratsasan',
+              type: 'Movie',
+              rating: '8.3',
+              year: '2018',
+              language: 'Tamil',
+              runtime: '170 min',
+              cert: 'UA',
+              intensity: 'Heavy',
+              poster: '',
+              hook: 'An aspiring filmmaker-turned-sub-inspector hunts a methodical killer leaving cryptic clues.',
+              why: 'Gripping investigative procedural with relentless procedural twists that reward close attention.',
+              platforms: ['JioHotstar • Subscription'],
+              asOf: '2026-11-21',
+              tmdb: 'https://www.themoviedb.org/movie/552408'
+            }
+          ]
+        },
+        tamil: {
+          query: 'Feel-good Tamil comedy on Netflix or JioHotstar',
+          summary: 'Found 3 feel-good Tamil comedies streaming on Netflix or JioHotstar.',
+          items: [
+            {
+              title: 'Meiyazhagan',
+              type: 'Movie',
+              rating: '8.5',
+              year: '2024',
+              language: 'Tamil',
+              runtime: '158 min',
+              cert: 'U',
+              intensity: 'Light',
+              poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCnK9_V43pyn2z9tN1s3qzYU3nAFLOWUMfCivpKsdVrQyQa3MMBdxipQE-7E9bEc89e_UzvwPqhMoSaT-ZmV2wx78dZb23InkrJi5urQXoK8o8vseFr37y4E44TgTsQLQ-i54cvx8EiGXHSpzRQ_LD-N4Nfog7-XOIC9WLEwdWCOPxj_L8MgSpkBGpkEW-ScjWx0Z3CMTVDI526F57EyTHE7YM-cfmpkJTgcIgHroGRIP6vwyJ6JV8gWeeOHzvxcw',
+              hook: 'An overnight wedding visit turns into a tender, funny reunion between two long-lost relatives.',
+              why: 'Radiates pure warmth, gentle humor, and nostalgia—streaming right on Netflix in India.',
+              platforms: ['Netflix • Subscription'],
+              asOf: '2026-11-21',
+              tmdb: 'https://www.themoviedb.org/movie/123456'
+            },
+            {
+              title: 'Good Night',
+              type: 'Movie',
+              rating: '7.8',
+              year: '2023',
+              language: 'Tamil',
+              runtime: '142 min',
+              cert: 'U',
+              intensity: 'Light',
+              poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCA3Pl4SgJ66pPg9Mhie2b9Of8T_sBUPeUZ169fBkeIxssHEspB5eJagyrBp1J37vvOHPocyJFHgcn7AuahdbG-zyYjJ6_GWgMisZ-TuPG_EugGf8pjpljMM7w7v77DULCLwEwYyPUDslwvAh3xuy1pQ-QbILWUyVxtT6PywAiwmbgqLwxCllJThEBZOv7dSR3IADXSALgRfPnBa7EPxBOvgDdGuWx_Gm20kAd-u5clarBTIHVHybkyvKDmFK2yl29_lU8',
+              hook: 'A gentle IT employee’s deafening snoring habit threatens his new marriage and his confidence.',
+              why: 'Endearing Tamil rom-com on JioHotstar full of affectionate family humor and zero cynicism.',
+              platforms: ['JioHotstar • Subscription'],
+              asOf: '2026-11-21',
+              tmdb: 'https://www.themoviedb.org/movie/1082940'
+            },
+            {
+              title: 'Soodhu Kavvum',
+              type: 'Movie',
+              rating: '8.2',
+              year: '2013',
+              language: 'Tamil',
+              runtime: '136 min',
+              cert: 'UA',
+              intensity: 'Light',
+              poster: '',
+              hook: 'An eccentric kidnapping crew with strict ethical rules accidentally abducts a politician’s son.',
+              why: 'Cult-favorite Tamil dark comedy on JioHotstar with razor-sharp absurdism and nonstop laughs.',
+              platforms: ['JioHotstar • Free with ads'],
+              asOf: '2026-11-21',
+              tmdb: 'https://www.themoviedb.org/movie/190151'
+            }
+          ]
+        }
+      };
+
+      const form = document.getElementById('vibe-search-form');
+      const input = document.getElementById('vibe-search-input');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const queryBubble = document.getElementById('active-query-text');
+      const summaryText = document.getElementById('ai-summary-text');
+      const grid = document.getElementById('results-grid');
+      const chips = document.querySelectorAll('.prompt-chip');
+      const relaxAside = document.querySelector('aside[aria-label="Filter relaxation example"]');
+      const relaxPillsContainer = relaxAside ? relaxAside.querySelector('div.flex.flex-wrap') : null;
+      let isLoading = false;
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function mapPickToCardItem(pick) {
+        const runtime = pick.type === 'Movie'
+          ? (pick.runtime_min ? `${Math.round(pick.runtime_min)} min` : 'Runtime N/A')
+          : (pick.seasons ? `${pick.seasons} season${pick.seasons > 1 ? 's' : ''}` : 'Series');
+
+        const seenPlatforms = new Set();
+        const platforms = [];
+        (pick.where_to_watch || []).forEach((w) => {
+          const label = `${w.platform} • ${w.access_type}`;
+          if (!seenPlatforms.has(label)) {
+            seenPlatforms.add(label);
+            platforms.push(label);
+          }
+        });
+        if (!platforms.length) {
+          platforms.push('Not listed for India in dataset');
+        }
+
+        const asOf = (pick.where_to_watch && pick.where_to_watch[0] && pick.where_to_watch[0].as_of)
+          ? pick.where_to_watch[0].as_of
+          : '2026-11-21';
+
+        return {
+          title: pick.title || 'Untitled',
+          type: pick.type || 'Movie',
+          rating: pick.rating != null ? Number(pick.rating).toFixed(1) : 'N/A',
+          year: pick.release_year || 'N/A',
+          language: pick.language || 'Unknown',
+          runtime,
+          cert: pick.certification_in || 'Unknown',
+          intensity: pick.intensity || 'Medium',
+          poster: pick.poster_url || '',
+          hook: pick.hook || '',
+          why: pick.why_it_matches || '',
+          platforms,
+          asOf,
+          tmdb: pick.tmdb_url || '#'
+        };
+      }
+
+      function renderCard(item) {
+        const safeTitle = escapeHtml(item.title);
+        const posterHtml = item.poster
+          ? `<img src="${escapeHtml(item.poster)}" alt="Poster art for ${safeTitle}" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='none';this.parentElement.querySelector('.poster-fallback').style.display='flex';" />
+             <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-dark-surface-container via-transparent to-dark-surface/40"></div>
+             <div class="poster-fallback hidden w-full h-full bg-gradient-to-br from-dark-surface-container-high via-dark-surface-container to-dark-surface-container-lowest flex-col items-center justify-center gap-gutter-xs p-gutter-lg text-center">
+               <span class="material-symbols-outlined text-display-lg text-dark-on-surface-variant/60" aria-hidden="true">theaters</span>
+               <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Poster unavailable</span>
+             </div>`
+          : `<div class="w-full h-full bg-gradient-to-br from-dark-surface-container-high via-dark-surface-container to-dark-surface-container-lowest flex flex-col items-center justify-center gap-gutter-xs p-gutter-lg text-center">
+               <span class="material-symbols-outlined text-display-lg text-dark-on-surface-variant/60" aria-hidden="true">theaters</span>
+               <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Poster unavailable</span>
+             </div>`;
+
+        const intensityBadge = item.intensity === 'Heavy'
+          ? 'bg-dark-secondary-container border-dark-secondary/40 text-dark-on-secondary-container'
+          : 'bg-dark-primary-container border-dark-primary/30 text-dark-on-primary-container';
+
+        const platformPills = item.platforms.map((p) =>
+          `<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">${escapeHtml(p)}</span>`
+        ).join('');
+
+        return `
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="h-full flex flex-col rounded-lg bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant overflow-hidden hover:border-dark-outline transition-colors duration-state-change ease-state-change"
+          >
+            <div class="relative aspect-[3/2] bg-dark-surface-container-lowest overflow-hidden">
+              ${posterHtml}
+              <span class="absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface/90 backdrop-blur-sm border border-dark-outline-variant font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">${escapeHtml(item.type)}</span>
+              <span class="absolute top-3 right-3 px-gutter-sm py-gutter-xs rounded-full bg-dark-surface/90 backdrop-blur-sm border border-dark-primary/50 font-label text-label-md text-dark-primary tabular-nums" data-design-text-token="label-md">★ ${escapeHtml(item.rating)}/10</span>
+            </div>
+
+            <div class="flex flex-col flex-1 gap-gutter-md p-gutter-lg">
+              <header class="flex flex-col gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">${safeTitle}</h2>
+                <div class="flex flex-wrap items-center gap-gutter-xs text-body-sm text-dark-on-surface-variant tabular-nums">
+                  <span data-design-text-token="body-sm">${escapeHtml(item.year)}</span>
+                  <span aria-hidden="true">•</span>
+                  <span data-design-text-token="body-sm">${escapeHtml(item.language)}</span>
+                  <span aria-hidden="true">•</span>
+                  <span data-design-text-token="body-sm">${escapeHtml(item.runtime)}</span>
+                  <span class="px-gutter-sm py-0.5 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">${escapeHtml(item.cert)}</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full border font-label text-label-md ${intensityBadge}" data-design-text-token="label-md">${escapeHtml(item.intensity)}</span>
+                </div>
+              </header>
+
+              <p class="font-body text-body-md italic text-dark-on-surface text-pretty" data-design-text-token="body-md">${escapeHtml(item.hook)}</p>
+
+              <div class="p-gutter-md rounded-md bg-dark-surface-container-high/80 border border-dark-outline-variant">
+                <p class="font-label text-label-md text-dark-primary mb-gutter-xs" data-design-text-token="label-md">Why it matches</p>
+                <p class="font-body text-body-sm text-dark-on-surface text-pretty" data-design-text-token="body-sm">${escapeHtml(item.why)}</p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs mt-auto">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Where to watch in India</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Checked ${escapeHtml(item.asOf)}</span>
+                </div>
+                <div class="flex flex-wrap gap-gutter-xs">${platformPills}</div>
+              </div>
+            </div>
+
+            <footer class="px-gutter-lg py-gutter-md border-t border-dark-outline-variant flex items-center justify-between">
+              <a href="${escapeHtml(item.tmdb)}" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-dark-primary hover:underline" data-design-text-token="label-md">View on TMDB ↗</a>
+            </footer>
+          </article>
+        `;
+      }
+
+      function setLoadingState(loading) {
+        isLoading = loading;
+        if (submitBtn) submitBtn.disabled = loading;
+        chips.forEach((chip) => {
+          chip.disabled = loading;
+          chip.classList.toggle('opacity-60', loading);
+        });
+      }
+
+      function highlightChip(query) {
+        chips.forEach((chip) => {
+          const chipText = (chip.textContent || '').replace('auto_awesome', '').trim();
+          const active = chipText.toLowerCase() === query.toLowerCase();
+          chip.classList.toggle('border-dark-primary', active);
+          chip.classList.toggle('bg-dark-surface-container-high', active);
+          chip.classList.toggle('text-dark-on-surface', active);
+          chip.classList.toggle('border-dark-outline-variant', !active);
+          chip.classList.toggle('text-dark-on-surface-variant', !active);
+        });
+      }
+
+      function updateRelaxationBox(suggestions) {
+        if (!relaxAside || !relaxPillsContainer) return;
+        if (!suggestions || !suggestions.length) {
+          relaxAside.classList.add('hidden');
+          return;
+        }
+        relaxAside.classList.remove('hidden');
+        relaxPillsContainer.innerHTML = suggestions.map((s) =>
+          `<span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary-container border border-dark-secondary/40 text-dark-on-secondary-container font-label text-label-md">${escapeHtml(s)}</span>`
+        ).join('');
+      }
+
+      async function askMovieBuddy(query) {
+        const q = (query || '').trim();
+        if (!q || isLoading) return;
+
+        input.value = q;
+        queryBubble.textContent = `“${q}”`;
+        summaryText.textContent = 'Searching 3,000 titles and checking Indian platforms...';
+        highlightChip(q);
+        setLoadingState(true);
+
+        try {
+          const res = await fetch('/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query: q })
+          });
+          if (!res.ok) {
+            throw new Error(`Server error (${res.status})`);
+          }
+          const data = await res.json();
+          const firstLine = (data.answer || '').split('\n')[0] || 'Here are your Movie Buddy results.';
+          summaryText.textContent = firstLine;
+
+          const picks = data.picks || [];
+          if (picks.length > 0) {
+            grid.innerHTML = picks.map(mapPickToCardItem).map(renderCard).join('');
+            updateRelaxationBox([]);
+          } else {
+            grid.innerHTML = '';
+            updateRelaxationBox(data.relaxation_suggestions || []);
+          }
+        } catch (err) {
+          summaryText.textContent = 'Could not reach Movie Buddy server. Please try again.';
+          grid.innerHTML = '';
+          updateRelaxationBox([]);
+        } finally {
+          setLoadingState(false);
+        }
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const spanText = chip.querySelector('span:last-of-type');
+          const q = (spanText ? spanText.textContent : chip.textContent).trim();
+          askMovieBuddy(q);
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        askMovieBuddy(input.value);
+      });
+    })();
+  </script>
+
+
+</body></html>

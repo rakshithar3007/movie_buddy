@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+fastembed
+chromadb
+groq
+python-dotenv
+pydantic
+httpx
+pytest
